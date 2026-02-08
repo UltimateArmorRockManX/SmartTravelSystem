@@ -1,0 +1,11 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+<h2>Welcome @Context.Session.GetString("CustomerName")</h2>
+
+<ul>
+    <li><a asp-controller="Trip" asp-action="Index">Trip List</a></li>
+    <li><a asp-controller="Booking" asp-action="MyBookings">My Bookings</a></li>
+    <li><a asp-controller="Account" asp-action="Logout">Logout</a></li>
+</ul>
+

@@ -1,0 +1,56 @@
+﻿@model List<TravelDataAccess.Models.Booking>
+@{
+    var trips = ViewBag.Trips as List<TravelDataAccess.Models.Trip>;
+}
+
+<h2>My Bookings</h2>
+
+<h4>Create new booking</h4>
+
+<form asp-action="Create" method="post">
+    <select name="tripId" class="form-control" required>
+        <option value="">-- Select trip --</option>
+        @foreach (var t in trips)
+        {
+            <option value="@t.TripId">
+                @t.Destination - @t.Price
+            </option>
+        }
+    </select>
+    <br />
+    <button type="submit" class="btn btn-primary">Book Trip</button>
+</form>
+
+<hr />
+
+<table class="table">
+    <tr>
+        <th>Destination</th>
+        <th>Booking Date</th>
+        <th>Status</th>
+        <th>Action</th>
+    </tr>
+
+    @foreach (var b in Model)
+    {
+        <tr>
+            <td>@b.Trip?.Destination</td>
+            <td>@b.BookingDate.ToString("dd/MM/yyyy")</td>
+            <td>@b.Status</td>
+            <td>
+                @if (b.Status == "Pending")
+                {
+                    <a asp-action="UpdateStatus"
+                       asp-route-id="@b.BookingId"
+                       asp-route-status="Confirmed"
+                       class="btn btn-success btn-sm">Confirm</a>
+
+                    <a asp-action="UpdateStatus"
+                       asp-route-id="@b.BookingId"
+                       asp-route-status="Cancelled"
+                       class="btn btn-danger btn-sm">Cancel</a>
+                }
+            </td>
+        </tr>
+    }
+</table>
